@@ -6,9 +6,10 @@
  * status predicate is shared.
  */
 
-/** Machine statuses that count as an active print session (mirrors DWC's isPrinting, incl. paused). */
+/** Machine statuses that count as an active print session (mirrors DWC's isPrinting, incl. paused). `held` is the RRF 3.7.1 feed hold, which
+ *  replaces pausing/processing in the status while motion is held; DWC 3.7.1 counts it too. */
 export const PRINTING_STATUSES: ReadonlySet<string> = new Set([
-	"pausing", "paused", "cancelling", "resuming", "processing", "simulating",
+	"pausing", "paused", "held", "cancelling", "resuming", "processing", "simulating",
 ]);
 
 export function isPrintingStatus(status?: string): boolean {

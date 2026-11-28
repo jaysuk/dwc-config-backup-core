@@ -260,6 +260,12 @@ describe("applyRestorePlan", () => {
 		await expect(applyRestorePlan(io, { archive, plan, machineStatus: "processing" })).rejects.toThrow(RestoreBlockedError);
 	});
 
+	it("blocks it during a feed hold too (RRF 3.7.1 reports `held` instead of processing/paused)", async () => {
+		const archive = await makeArchive([collectedFile("system", "config.g", "ok")]);
+		const plan = buildRestorePlan(archive, new Set(), LIVE_DIRS, "merge", new Set());
+		await expect(applyRestorePlan(fakeIo(), { archive, plan, machineStatus: "held" })).rejects.toThrow(RestoreBlockedError);
+	});
+
 	it("refuses to upload a file that still contains an unresolved redaction marker", async () => {
 		const archive = await makeArchive([collectedFile("system", "config.g", "M551 P\"[REDACTED]\"")]);
 		const selection = new Set(archive.manifest.files.map((f) => f.path));
